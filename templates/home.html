@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<body>
+<h1>All Posts</h1>
+
+{{ range .Posts }}
+    <h2><a href="/post/{{ .ID }}">{{ .Title }}</a></h2>
+    <p>{{ .Excerpt }}</p>
+{{ else }}
+    <p>No posts yet</p>
+{{ end }}
+
+</body>
+</html>

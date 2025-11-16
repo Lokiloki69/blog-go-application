@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<body>
+
+<h1>{{ .Post.Title }}</h1>
+<p>{{ .Post.Content }}</p>
+
+<h3>Comments</h3>
+{{ range .Post.Comments }}
+    <p><b>{{ .Name }}</b>: {{ .CommentContent }}</p>
+{{ else }}
+    <p>No comments</p>
+{{ end }}
+
+<h3>Tags</h3>
+{{ range .Post.Tags }}
+    <span>#{{ .Name }}</span>
+{{ end }}
+
+
+<h3>Add Comment</h3>
+
+<form action="/post/{{ .Post.ID }}/comment" method="post">
+    <label>Name</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Comment</label><br>
+    <textarea name="comment_content" rows="4" cols="50" required></textarea><br><br>
+
+    <button type="submit">Submit Comment</button>
+</form>
+
+</body>
+</html>
