@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Edit Comment</h1>
+
+<form action="/comment/{{ .Comment.ID }}/update" method="post">
+
+    <input type="hidden" name="id" value="{{ .Comment.ID }}">
+
+    <label>Name</label><br>
+    <input type="text" name="name" value="{{ .Comment.Name }}" required><br><br>
+
+    <label>Email</label><br>
+    <input type="email" name="email" value="{{ .Comment.Email }}" required><br><br>
+
+    <label>Comment</label><br>
+    <textarea name="comment_content" rows="4" cols="50" required>{{ .Comment.CommentContent }}</textarea><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>

@@ -23,5 +23,8 @@ func main() {
 
 	r.POST("/post/:id/comment", ph.AddComment)
 
+	r.GET("/comment/:id/edit", ph.EditCommentForm)
+	r.POST("comment/:id/update", ph.UpdateComment)
+
 	r.Run(":8080")
 }

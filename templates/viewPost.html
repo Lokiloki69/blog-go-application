@@ -7,7 +7,7 @@
 
 <h3>Comments</h3>
 {{ range .Post.Comments }}
-    <p><b>{{ .Name }}</b>: {{ .CommentContent }}</p>
+    <p><b>{{ .Name }}</b>: {{ .CommentContent }}</p>  <a href="/comment/{{.ID}}/edit">edit</a>
 {{ else }}
     <p>No comments</p>
 {{ end }}

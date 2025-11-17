@@ -110,3 +110,49 @@ func (h *PostHandler) AddComment(c *gin.Context) {
 
 	c.Redirect(302, "/post/"+strconv.Itoa(id))
 }
+
+func (h *PostHandler) EditCommentForm(c *gin.Context) {
+	id, _ := strconv.Atoi(c.Param("id"))
+	var comment models.Comment
+	err := config.DB.First(&comment, id).Error
+
+	if err != nil {
+		c.Redirect(302, "/")
+		return
+	}
+
+	c.HTML(http.StatusOK, "edit_comment.html", gin.H{
+		"Comment": comment,
+	})
+}
+
+func (h *PostHandler) UpdateComment(c *gin.Context) {
+	id, _ := strconv.Atoi(c.Param("id"))
+	name := c.PostForm("name")
+	email := c.PostForm("email")
+	content := c.PostForm("comment_content")
+
+	if name == "" || email == "" || content == "" {
+		c.String(400, "all fields required")
+		return
+	}
+
+	var comment models.Comment
+	err := config.DB.First(&comment, id).Error
+
+	if err != nil {
+		c.Redirect(302, "/")
+		return
+	}
+	comment.Name = name
+	comment.Email = email
+	comment.CommentContent = content
+
+	if err := config.DB.Save(&comment).Error; err != nil {
+		c.String(500, err.Error())
+		return
+	}
+
+	c.Redirect(302, "/post/"+strconv.Itoa(int(comment.PostID)))
+
+}
